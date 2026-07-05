@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recovery Point — 24/7 Towing & Vehicle Recovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#15171C;
+    --asphalt-2:#1E212A;
+    --asphalt-3:#272B36;
+    --safety-yellow:#FFC72C;
+    --hazard-amber:#F2A93B;
+    --alert-red:#E14A2E;
+    --steel:#8891A3;
+    --off-white:#F3F1EA;
+    --line:rgba(243,241,234,0.10);
+    --line-strong:rgba(243,241,234,0.22);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--asphalt);
+    color:var(--off-white);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    line-height:1.08;
+  }
+  .mono{ font-family:'JetBrains Mono',monospace; letter-spacing:0.02em; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--safety-yellow);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:8px; height:8px; background:var(--safety-yellow);
+    display:inline-block; transform:rotate(45deg);
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 26px;
+    font-family:'Oswald',sans-serif;
+    font-weight:600; font-size:0.92rem;
+    text-transform:uppercase; letter-spacing:0.06em;
+    border-radius:3px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-call{
+    background:var(--alert-red); color:var(--off-white);
+    box-shadow:0 8px 24px -8px rgba(225,74,46,0.6);
+  }
+  .btn-wa{
+    background:var(--safety-yellow); color:var(--asphalt);
+    box-shadow:0 8px 24px -8px rgba(255,199,44,0.45);
+  }
+  .btn-ghost{
+    background:transparent; color:var(--off-white);
+    border-color:var(--line-strong);
+  }
+
+  /* ---------- road-line divider (signature motif) ---------- */
+  .road-line{
+    height:3px; width:100%;
+    background-image:repeating-linear-gradient(90deg, var(--safety-yellow) 0 34px, transparent 34px 58px);
+    opacity:0.55;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(21,23,28,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-word{ font-size:1.15rem; font-weight:700; }
+  .brand-word span{ color:var(--safety-yellow); }
+  .nav-links{ display:flex; align-items:center; gap:30px; }
+  .nav-links a{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem;
+    text-transform:uppercase; letter-spacing:0.1em; color:var(--steel);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{ color:var(--off-white); }
+  .nav-actions{ display:flex; align-items:center; gap:14px; }
+  .nav-phone{ display:flex; flex-direction:column; align-items:flex-end; }
+  .nav-phone small{ font-size:0.65rem; color:var(--steel); letter-spacing:0.12em; text-transform:uppercase; }
+  .nav-phone strong{ font-family:'JetBrains Mono',monospace; font-size:0.95rem; color:var(--safety-yellow); }
+  .menu-toggle{ display:none; background:none; border:none; color:var(--off-white); font-size:1.6rem; cursor:pointer; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:76px 0 0;
+    background:
+      radial-gradient(ellipse 900px 500px at 82% 8%, rgba(242,169,59,0.16), transparent 60%),
+      var(--asphalt);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px; align-items:center;
+    padding-bottom:60px;
+  }
+  .hero h1{ font-size:3.4rem; margin:18px 0 20px; max-width:12ch; }
+  .hero h1 em{ font-style:normal; color:var(--safety-yellow); }
+  .hero p.lede{ font-size:1.05rem; color:var(--steel); max-width:44ch; margin-bottom:32px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:38px; }
+  .hero-stats{ display:flex; gap:36px; flex-wrap:wrap; }
+  .hero-stats div strong{ font-family:'Oswald',sans-serif; font-size:1.6rem; display:block; }
+  .hero-stats div span{ font-size:0.75rem; color:var(--steel); text-transform:uppercase; letter-spacing:0.08em; }
+
+  .hero-art{ position:relative; }
+  .hero-badge{
+    position:absolute; top:-14px; right:18px;
+    background:var(--alert-red); color:var(--off-white);
+    font-family:'JetBrains Mono',monospace; font-size:0.72rem;
+    padding:8px 14px; border-radius:3px; letter-spacing:0.08em;
+    display:flex; align-items:center; gap:8px; z-index:2;
+  }
+  .pulse-dot{
+    width:8px; height:8px; border-radius:50%; background:var(--off-white);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  /* dispatch ticker */
+  .ticker{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--asphalt-2);
+    overflow:hidden; white-space:nowrap;
+  }
+  .ticker-track{
+    display:inline-block;
+    padding:12px 0;
+    font-family:'JetBrains Mono',monospace; font-size:0.76rem;
+    color:var(--steel); letter-spacing:0.06em;
+    animation:scroll 26s linear infinite;
+  }
+  .ticker-track span{ color:var(--safety-yellow); margin:0 10px; }
+  @keyframes scroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  /* ---------- section shell ---------- */
+  section{ padding:90px 0; }
+  .section-head{ max-width:640px; margin-bottom:52px; }
+  .section-head h2{ font-size:2.1rem; margin-top:14px; }
+  .section-head p{ color:var(--steel); margin-top:14px; font-size:1rem; }
+
+  /* ---------- services ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--asphalt); padding:34px 28px;
+    transition:background .2s ease;
+  }
+  .service-card:hover{ background:var(--asphalt-2); }
+  .service-card .icon{ width:40px; height:40px; margin-bottom:20px; color:var(--safety-yellow); }
+  .service-card h3{ font-size:1.05rem; margin-bottom:10px; }
+  .service-card p{ color:var(--steel); font-size:0.92rem; }
+
+  /* ---------- fleet ---------- */
+  .fleet-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .fleet-card{
+    background:var(--asphalt-2); border:1px solid var(--line);
+    border-radius:6px; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .fleet-art{
+    background:linear-gradient(180deg, var(--asphalt-3), var(--asphalt-2));
+    padding:30px 22px 10px; position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  .fleet-tag{
+    position:absolute; top:16px; left:16px;
+    font-family:'JetBrains Mono',monospace; font-size:0.68rem;
+    color:var(--steel); letter-spacing:0.1em;
+  }
+  .fleet-body{ padding:24px 22px 28px; flex:1; display:flex; flex-direction:column; }
+  .fleet-body h3{ font-size:1.15rem; margin-bottom:10px; }
+  .fleet-body p{ color:var(--steel); font-size:0.9rem; margin-bottom:18px; flex:1; }
+  .fleet-specs{ display:flex; gap:18px; margin-bottom:20px; flex-wrap:wrap; }
+  .fleet-specs div{ font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--steel); }
+  .fleet-specs strong{ display:block; color:var(--off-white); font-size:0.88rem; }
+  .fleet-cta{
+    font-family:'JetBrains Mono',monospace; font-size:0.78rem;
+    color:var(--safety-yellow); display:flex; align-items:center; gap:8px;
+    letter-spacing:0.05em;
+  }
+  .fleet-cta:hover{ text-decoration:underline; }
+
+  /* ---------- how it works ---------- */
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .step{ border-left:2px solid var(--safety-yellow); padding-left:20px; }
+  .step .num{ font-family:'JetBrains Mono',monospace; color:var(--safety-yellow); font-size:0.8rem; }
+  .step h3{ font-size:1.02rem; margin:10px 0 8px; text-transform:none; font-family:'Inter',sans-serif; font-weight:700; }
+  .step p{ color:var(--steel); font-size:0.88rem; }
+
+  /* ---------- about ---------- */
+  .about{ background:var(--asphalt-2); }
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+  .about p{ color:var(--steel); margin-bottom:16px; font-size:0.98rem; }
+  .about-values{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:8px; }
+  .value{ padding:20px 0; border-top:1px solid var(--line); }
+  .value strong{ display:block; font-family:'Oswald',sans-serif; font-size:1rem; text-transform:uppercase; margin-bottom:6px; }
+  .value span{ color:var(--steel); font-size:0.85rem; }
+
+  /* ---------- contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:50px; }
+  .contact-direct{
+    background:var(--asphalt-3); border:1px solid var(--line);
+    border-radius:6px; padding:34px;
+  }
+  .contact-direct .phone-big{
+    font-family:'JetBrains Mono',monospace; font-size:2rem; color:var(--safety-yellow);
+    margin:14px 0 22px; display:block;
+  }
+  .contact-direct .btn{ width:100%; justify-content:center; margin-bottom:12px; }
+  .form-group{ margin-bottom:16px; }
+  .form-group label{
+    display:block; font-family:'JetBrains Mono',monospace; font-size:0.7rem;
+    color:var(--steel); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;
+  }
+  .form-group input, .form-group textarea{
+    width:100%; background:var(--asphalt-3); border:1px solid var(--line-strong);
+    border-radius:3px; padding:13px 14px; color:var(--off-white);
+    font-family:'Inter',sans-serif; font-size:0.92rem;
+  }
+  .form-group input:focus, .form-group textarea:focus{ outline:2px solid var(--safety-yellow); outline-offset:1px; }
+  .form-group textarea{ resize:vertical; min-height:90px; }
+
+  /* ---------- footer ---------- */
+  footer{ padding:44px 0; border-top:1px solid var(--line); }
+  .footer-grid{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .footer-links{ display:flex; gap:24px; }
+  .footer-links a{ font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--steel); }
+  .footer-links a:hover{ color:var(--off-white); }
+  .copy{ font-size:0.78rem; color:var(--steel); }
+
+  @media (max-width:920px){
+    .hero-grid, .about-grid, .contact-grid{ grid-template-columns:1fr; }
+    .services-grid{ grid-template-columns:1fr; }
+    .fleet-grid{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr 1fr; }
+    .nav-links{ display:none; }
+    .menu-toggle{ display:block; }
+    .hero h1{ font-size:2.3rem; }
+    .nav-phone small{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+        <circle cx="21" cy="21" r="20" stroke="#FFC72C" stroke-width="1.5"/>
+        <path d="M12 26 L15 17 L20 17 L20 14 L26 14 L29 20 L30 26 Z" fill="none" stroke="#FFC72C" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="16.5" cy="27.5" r="2.4" fill="#15171C" stroke="#FFC72C" stroke-width="1.4"/>
+        <circle cx="26.5" cy="27.5" r="2.4" fill="#15171C" stroke="#FFC72C" stroke-width="1.4"/>
+        <path d="M23 8 L23 13 M20.5 10.5 L25.5 10.5" stroke="#FFC72C" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-word">RECOVERY <span>POINT</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#how">How It Works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="nav-phone">
+        <small>24/7 Dispatch</small>
+        <strong>+966 68 667 886</strong>
+      </div>
+      <a class="btn btn-call" href="tel:+96668667886">Call Now</a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" style="padding-top:0;">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">24/7 Emergency Vehicle Recovery</span>
+        <h1>Stuck on the road?<br>We're <em>already</em> on our way.</h1>
+        <p class="lede">Recovery Point connects stranded drivers with pickup trucks and tow trucks nearby — for accidents, breakdowns, and cars stuck far from town. One call, one truck, on the move.</p>
+        <div class="hero-actions">
+          <a class="btn btn-call" href="tel:+96668667886">📞 Call +966 68 667 886</a>
+          <a class="btn btn-wa" href="https://wa.me/96668667886?text=Hi%20Recovery%20Point%2C%20I%20need%20a%20tow.%20My%20location%3A%20" target="_blank" rel="noopener">WhatsApp Us</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>24/7</strong><span>Dispatch Line</span></div>
+          <div><strong>3</strong><span>Truck Classes</span></div>
+          <div><strong>&lt;30min</strong><span>Avg. Response*</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-badge"><span class="pulse-dot"></span> LIVE — DISPATCH READY</div>
+        <svg viewBox="0 0 560 380" width="100%">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#272B36"/>
+              <stop offset="100%" stop-color="#15171C"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="560" height="380" rx="10" fill="url(#sky)"/>
+          <!-- road -->
+          <rect x="0" y="300" width="560" height="80" fill="#1E212A"/>
+          <line x1="0" y1="300" x2="560" y2="300" stroke="#3A3E49" stroke-width="2"/>
+          <line x1="20" y1="330" x2="540" y2="330" stroke="#FFC72C" stroke-width="4" stroke-dasharray="26 20" opacity="0.7"/>
+          <!-- tow truck -->
+          <g transform="translate(60,190)">
+            <rect x="0" y="30" width="100" height="55" rx="4" fill="#272B36" stroke="#8891A3" stroke-width="1.5"/>
+            <path d="M100 30 L140 30 L160 60 L160 85 L100 85 Z" fill="#272B36" stroke="#8891A3" stroke-width="1.5"/>
+            <rect x="108" y="38" width="34" height="20" rx="2" fill="#15171C" stroke="#FFC72C" stroke-width="1.3"/>
+            <rect x="0" y="10" width="24" height="24" fill="#FFC72C"/>
+            <circle cx="30" cy="90" r="15" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+            <circle cx="30" cy="90" r="5" fill="#8891A3"/>
+            <circle cx="135" cy="90" r="15" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+            <circle cx="135" cy="90" r="5" fill="#8891A3"/>
+            <path d="M160 45 L210 20" stroke="#8891A3" stroke-width="2"/>
+            <circle cx="210" cy="20" r="3" fill="#FFC72C"/>
+          </g>
+          <!-- cable -->
+          <path d="M270 210 L330 250" stroke="#F2A93B" stroke-width="2" stroke-dasharray="4 4"/>
+          <!-- towed car -->
+          <g transform="translate(320,230)">
+            <path d="M0 40 Q4 10 40 8 L110 8 Q140 8 150 40 L150 55 L0 55 Z" fill="#1E212A" stroke="#E14A2E" stroke-width="1.6"/>
+            <rect x="45" y="12" width="55" height="20" rx="3" fill="#15171C" stroke="#E14A2E" stroke-width="1.2"/>
+            <circle cx="30" cy="55" r="13" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+            <circle cx="118" cy="55" r="13" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+          </g>
+          <!-- amber beacon glow -->
+          <circle cx="72" cy="188" r="3" fill="#FFC72C">
+            <animate attributeName="opacity" values="1;0.2;1" dur="1s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>●</span> UNIT-01 FLATBED — AVAILABLE <span>●</span> UNIT-02 WHEEL-LIFT — EN ROUTE, ETA 14 MIN <span>●</span> UNIT-03 HEAVY PICKUP — AVAILABLE <span>●</span> DISPATCH LINE OPEN 24/7 <span>●</span> COVERING CITY &amp; SURROUNDING ROUTES <span>●</span> UNIT-01 FLATBED — AVAILABLE <span>●</span> UNIT-02 WHEEL-LIFT — EN ROUTE, ETA 14 MIN <span>●</span> UNIT-03 HEAVY PICKUP — AVAILABLE <span>●</span> DISPATCH LINE OPEN 24/7 <span>●</span> COVERING CITY &amp; SURROUNDING ROUTES
+  </div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What We Do</span>
+      <h2>Recovery for every kind of stuck.</h2>
+      <p>From a fender-bender on the highway to a car that won't start outside town — we send the right truck for the job.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M6 26 L10 16 H24 L30 26 M6 26 H30 M6 26 V30 H30 V26" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="30" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="24" cy="30" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>Accident Recovery</h3>
+        <p>Fast, careful towing for vehicles damaged in a collision — flatbed loading to avoid further damage.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M20 6 V22 M20 22 L28 30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="22" r="14" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>Breakdown Towing</h3>
+        <p>Engine trouble, flat tires, dead battery — we'll get you and your car off the road safely.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M8 10 H32 V26 H8 Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 18 H32 M16 10 V26" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>Mechanic Shop Transfers</h3>
+        <p>Direct pickup from your mechanic and delivery to your home, or vehicle transport between garages.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M4 30 L14 12 L20 22 L24 16 L36 30 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <h3>Long-Distance Transport</h3>
+        <p>Stranded far outside the city? We reach outlying roads and remote areas, not just the main highway.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><path d="M6 24 Q14 10 20 24 Q26 38 34 24" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        <h3>Off-Road &amp; Rough Terrain</h3>
+        <p>Winch-equipped heavy pickups for sand, gravel, and rough ground where a standard tow truck can't go.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="1.8"/><path d="M20 12 V20 L26 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>24/7 Emergency Dispatch</h3>
+        <p>Day or night, our line stays open. Call or WhatsApp us and we'll route the nearest available unit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="road-line"></div></div>
+
+<!-- ================= FLEET ================= -->
+<section id="fleet">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our Fleet</span>
+      <h2>Pickup trucks &amp; tow trucks on call.</h2>
+      <p>Every unit is matched to the job — request the right one when you contact us, or leave it to dispatch.</p>
+    </div>
+    <div class="fleet-grid">
+
+      <div class="fleet-card">
+        <div class="fleet-art">
+          <span class="fleet-tag">UNIT-01</span>
+          <svg viewBox="0 0 260 130" width="100%">
+            <rect x="0" y="95" width="260" height="8" fill="#3A3E49"/>
+            <rect x="20" y="55" width="150" height="14" fill="#272B36" stroke="#F2A93B" stroke-width="1.4"/>
+            <path d="M170 55 L200 55 L216 78 L216 95 L170 95 Z" fill="#272B36" stroke="#F2A93B" stroke-width="1.4"/>
+            <rect x="178" y="62" width="22" height="14" rx="2" fill="#15171C" stroke="#F2A93B" stroke-width="1.1"/>
+            <rect x="20" y="45" width="150" height="10" fill="#1E212A" stroke="#F2A93B" stroke-width="1.2"/>
+            <circle cx="55" cy="98" r="14" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+            <circle cx="190" cy="98" r="14" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="fleet-body">
+          <h3>Flatbed Tow Truck</h3>
+          <p>Full-bed loading keeps damaged or low-clearance vehicles off their own wheels — the safest option after an accident.</p>
+          <div class="fleet-specs">
+            <div><strong>3.5T</strong>Capacity</div>
+            <div><strong>Hydraulic</strong>Bed Tilt</div>
+            <div><strong>City + Highway</strong>Coverage</div>
+          </div>
+          <a class="fleet-cta" href="tel:+96668667886">Request this unit →</a>
+        </div>
+      </div>
+
+      <div class="fleet-card">
+        <div class="fleet-art">
+          <span class="fleet-tag">UNIT-02</span>
+          <svg viewBox="0 0 260 130" width="100%">
+            <rect x="0" y="95" width="260" height="8" fill="#3A3E49"/>
+            <path d="M30 60 Q30 50 42 50 L150 50 Q165 50 170 65 L185 80 L185 95 L30 95 Z" fill="#272B36" stroke="#F2A93B" stroke-width="1.4"/>
+            <rect x="130" y="58" width="30" height="18" rx="2" fill="#15171C" stroke="#F2A93B" stroke-width="1.1"/>
+            <path d="M185 78 L215 62" stroke="#8891A3" stroke-width="2"/>
+            <circle cx="215" cy="62" r="3" fill="#F2A93B"/>
+            <circle cx="60" cy="98" r="14" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+            <circle cx="160" cy="98" r="14" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="fleet-body">
+          <h3>Wheel-Lift Tow Truck</h3>
+          <p>Quick hookup, quick departure. Ideal for street towing, illegally parked vehicles, and short-distance moves.</p>
+          <div class="fleet-specs">
+            <div><strong>2.2T</strong>Capacity</div>
+            <div><strong>Fast</strong>Hookup Time</div>
+            <div><strong>City</strong>Coverage</div>
+          </div>
+          <a class="fleet-cta" href="tel:+96668667886">Request this unit →</a>
+        </div>
+      </div>
+
+      <div class="fleet-card">
+        <div class="fleet-art">
+          <span class="fleet-tag">UNIT-03</span>
+          <svg viewBox="0 0 260 130" width="100%">
+            <rect x="0" y="95" width="260" height="8" fill="#3A3E49"/>
+            <path d="M20 95 L20 62 L60 62 L72 45 L110 45 L110 62 L165 62 L165 95 Z" fill="#272B36" stroke="#F2A93B" stroke-width="1.4"/>
+            <rect x="78" y="50" width="26" height="14" rx="2" fill="#15171C" stroke="#F2A93B" stroke-width="1.1"/>
+            <rect x="112" y="66" width="46" height="20" fill="#1E212A" stroke="#8891A3" stroke-width="1.2"/>
+            <circle cx="48" cy="98" r="15" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+            <circle cx="140" cy="98" r="15" fill="#15171C" stroke="#8891A3" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="fleet-body">
+          <h3>Heavy-Duty Recovery Pickup</h3>
+          <p>Winch-equipped for sand, gravel, and rough terrain — built for vehicles stuck well off the main road.</p>
+          <div class="fleet-specs">
+            <div><strong>Winch</strong>Equipped</div>
+            <div><strong>4x4</strong>Drivetrain</div>
+            <div><strong>Off-Road</strong>Coverage</div>
+          </div>
+          <a class="fleet-cta" href="tel:+96668667886">Request this unit →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Process</span>
+      <h2>From call to curbside in four steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Call or WhatsApp</h3>
+        <p>Reach our dispatch line directly — no app, no account, just a phone call.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Share your location</h3>
+        <p>Tell us where you are and what happened, so we send the right truck.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>We dispatch a unit</h3>
+        <p>The nearest available pickup or tow truck is sent straight to you.</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h3>Vehicle recovered</h3>
+        <p>Your car is towed to your mechanic, home, or destination of choice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">About Recovery Point</span>
+      <h2 style="font-size:2rem; margin:14px 0 20px;">Built on trust, moving toward a network.</h2>
+      <p>Recovery Point started the way most reliable services do — through people who trusted us to show up. Word of mouth, mechanic referrals, and direct contact with friends and drivers on the road built our reputation before we ever needed a website.</p>
+      <p>Now we're opening that same trusted service to anyone who needs it. Whether you found us through a friend, a mechanic, or this page, the response is the same: a real truck, sent to your real location, as fast as possible.</p>
+      <p>We're growing our network of pickup trucks and tow trucks to cover more roads, more breakdowns, and more accidents — so no one is left waiting on the roadside.</p>
+    </div>
+    <div class="about-values">
+      <div class="value"><strong>Always On</strong><span>Dispatch line open 24 hours a day, every day of the week.</span></div>
+      <div class="value"><strong>Right Truck</strong><span>Flatbed, wheel-lift, or heavy pickup — matched to your situation.</span></div>
+      <div class="value"><strong>Wide Reach</strong><span>City streets, highways, and roads well outside town.</span></div>
+      <div class="value"><strong>Direct Contact</strong><span>Speak to a real person — no automated menus.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Get Recovered</span>
+      <h2>Stuck right now? Reach us directly.</h2>
+      <p>The fastest way to reach us is by phone or WhatsApp. Prefer to send details first? Use the form below.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-direct">
+        <span class="eyebrow">Direct Line</span>
+        <span class="phone-big">+966 68 667 886</span>
+        <a class="btn btn-call" href="tel:+96668667886">📞 Call Now</a>
+        <a class="btn btn-wa" href="https://wa.me/96668667886?text=Hi%20Recovery%20Point%2C%20I%20need%20a%20tow.%20My%20location%3A%20" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+        <a class="btn btn-ghost" style="width:100%; justify-content:center;" href="mailto:info@recoverypoint.example">✉️ Email Us</a>
+      </div>
+      <form id="reqForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input id="name" type="text" placeholder="Full name" required>
+        </div>
+        <div class="form-group">
+          <label for="location">Your Location</label>
+          <input id="location" type="text" placeholder="Nearest landmark, street, or coordinates" required>
+        </div>
+        <div class="form-group">
+          <label for="issue">What Happened</label>
+          <textarea id="issue" placeholder="e.g. Car won't start, broke down near the highway exit"></textarea>
+        </div>
+        <button type="submit" class="btn btn-wa" style="width:100%; justify-content:center; border:none;">Send via WhatsApp →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap footer-grid">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 42 42" fill="none">
+        <circle cx="21" cy="21" r="20" stroke="#FFC72C" stroke-width="1.5"/>
+        <path d="M12 26 L15 17 L20 17 L20 14 L26 14 L29 20 L30 26 Z" fill="none" stroke="#FFC72C" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-word" style="font-size:0.95rem;">RECOVERY <span>POINT</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#about">About</a>
+      <a href="tel:+96668667886">+966 68 667 886</a>
+    </div>
+    <div class="copy">© 2026 Recovery Point. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('reqForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const location = document.getElementById('location').value.trim();
+    const issue = document.getElementById('issue').value.trim();
+    const msg = `Hi Recovery Point, I need a tow.\nName: ${name}\nLocation: ${location}\nIssue: ${issue || 'N/A'}`;
+    const url = 'https://wa.me/96668667886?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+  });
+</script>
+
+</body>
+</html>
